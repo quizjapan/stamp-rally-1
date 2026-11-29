@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>スタンプラリー</title>
+</head>
+<body>
+
+<h1>スタンプラリー</h1>
+
+<p>問題「○○」 <span id="q1">×</span></p>
+<p>問題「○○」 <span id="q2">×</span></p>
+<p>問題「○○」 <span id="q3">×</span></p>
+<p>問題「○○」 <span id="q4">×</span></p>
+
+<button onclick="getStamp('q1')">問題1</button>
+<button onclick="getStamp('q2')">問題2</button>
+<button onclick="getStamp('q3')">問題3</button>
+<button onclick="getStamp('q4')">問題4</button>
+
+<button onclick="goal()">ゴール</button>
+
+<h2 id="result"></h2>
+
+<script>
+let clear = {
+  q1:false,
+  q2:false,
+  q3:false,
+  q4:false
+};
+
+function getStamp(id){
+  clear[id]=true;
+  document.getElementById(id).innerText="○";
+}
+
+function goal(){
+  if(clear.q1 && clear.q2 && clear.q3 && clear.q4){
+    document.getElementById("result").innerText="🎉 ゴール！！ 🎉";
+  }else{
+    document.getElementById("result").innerText="まだ全部集まっていません";
+  }
+}
+</script>
+
+</body>
+</html>
